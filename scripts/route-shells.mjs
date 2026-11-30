@@ -999,6 +999,22 @@ for (const [slug, article] of Object.entries(ARTICLES)) {
   writeFileSync(join(DIST, `${slug}.md`), articleMarkdown(slug, article));
   markdownWritten.push(`/${slug}.md`);
 }
+// AI discovery catalog (batch 4 plumbing): public/ai-catalog.json is the single
+// source. /.well-known/ai-catalog.json is the same document at the well-known
+// discovery path, generated here instead of kept as a second hand-edited copy —
+// the static copy shipped 2026-11-09 as v1.0.0 listing 2 of the 4 agent services
+// and was still being served on 2026-11-30, long after /ai-catalog.json had moved
+// to v1.1.0. Rendering it from the source makes that drift impossible.
+const catalog = JSON.parse(readFileSync(join('public', 'ai-catalog.json'), 'utf8'));
+mkdirSync(join(DIST, '.well-known'), { recursive: true });
+writeFileSync(
+  join(DIST, '.well-known', 'ai-catalog.json'),
+  `${JSON.stringify(catalog, null, 2)}\n`,
+);
+console.log(
+  `route-shells: wrote /.well-known/ai-catalog.json from public/ai-catalog.json (v${catalog.version}, ${catalog.endpoints?.length ?? 0} endpoints, ${catalog.guides?.length ?? 0} guides)`,
+);
+
 console.log(`route-shells: wrote ${markdownWritten.length} markdown siblings -> ${markdownWritten.join(', ')}`);
 
 console.log(`route-shells: wrote ${written.length} shells -> ${written.join(', ')}, plus /404.html, ${sitemapEntries.length} sitemap urls`);
