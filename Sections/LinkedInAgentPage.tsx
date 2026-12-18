@@ -246,7 +246,8 @@ const LinkedInAgentPage: React.FC<LinkedInAgentPageProps> = ({ isDarkMode = fals
 {/*  Demo — click to expand, minimise to put it back  */}
 <div className="w-full sm:max-w-[320px] lg:w-[290px] lg:shrink-0">
 <DemoVideo
-  driveId="1dk-NQxxL0gmTU4gUP4TEoC8vP2itk8qf"
+  src="https://www.youtube.com/embed/zFE7awj-2sE?rel=0"
+  poster="https://img.youtube.com/vi/zFE7awj-2sE/hqdefault.jpg"
   title="LinkedIn AI Agent demo"
   label="Watch demo"
 />
